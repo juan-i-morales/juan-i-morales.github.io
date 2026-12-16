@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juan Ignacio Morales, PhD — Microelectronics Researcher</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0.75rem 1.5rem;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Header / Hero */
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .bio {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      max-width: 800px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-light);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #172554;
+      color: #ffffff;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem 2.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.3rem;
+    }
+
+    /* Timeline / Entries */
+    .entry {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-year {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 0.15rem;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .entry-org {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .entry-desc {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-top: 0.25rem;
+    }
+
+    /* Publications */
+    .pub-item {
+      margin-bottom: 1.1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pub-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .pub-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pub-authors {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .pub-venue {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .skill-box h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      .entry {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+      header, section {
+        padding: 1.4rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-brand">Juan I. Morales</span>
+      <div class="nav-links">
+        <a href="#education">Education</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#skills">Skills</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- HERO / PROFILE -->
+    <header>
+      <h1>Juan Ignacio Morales, PhD</h1>
+      <div class="subtitle">Microelectronics Researcher &bull; Electronic Engineer &bull; Bahía Blanca, Argentina</div>
+      <p class="bio">
+        Researcher with solid training in engineering and microelectronics, encompassing both digital and analog design. 
+        Expertise in high temporal resolution systems based on pulse-width modulation (PWM) techniques, all-digital RF transmitters, and CMOS/FPGA architectures.
+      </p>
+      <div class="badges">
+        <a class="btn btn-primary" href="mailto:morales.juan.ignacio@gmail.com">Email</a>
+        <a class="btn" href="https://orcid.org/0000-0002-0642-4053" target="_blank" rel="noopener">ORCID</a>
+        <a class="btn" href="https://github.com/juan-i-morales" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="cv-juan-i-morales.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+      </div>
+    </header>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-year">2021</div>
+        <div>
+          <div class="entry-title">PhD in Engineering</div>
+          <div class="entry-org">Universidad Nacional del Sur (UNS) — Bahía Blanca</div>
+          <div class="entry-desc">
+            <strong>Dissertation:</strong> <em>Microelectronics systems design based on high time resolution.</em><br />
+            <strong>Grade:</strong> Outstanding (10/10). <strong>Supervisors:</strong> Profs. Pablo Mandolesi and Eduardo Paolini.
+          </div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-year">2014</div>
+        <div>
+          <div class="entry-title">Electronic Engineer</div>
+          <div class="entry-org">Universidad Tecnológica Nacional, Facultad Regional Córdoba (UTN-FRC) — Córdoba</div>
+          <div class="entry-desc">
+            <strong>Final Project:</strong> <em>Optimization of the Automatic Measurement System for Electroacoustic Transducer Directivity.</em><br />
+            <strong>Intermediate Degree:</strong> University Electronics Technician.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH EXPERIENCE -->
+    <section id="research">
+      <h2>Research Experience</h2>
+
+      <div class="entry">
+        <div class="entry-year">2023 – Present</div>
+        <div>
+          <div class="entry-title">Research Fellow</div>
+          <div class="entry-org">Comisión de Investigaciones Científicas (CIC) &bull; IIIE (UNS-CONICET), Bahía Blanca</div>
+          <div class="entry-desc">Development of new architectures based on pulse-width modulation for radio frequency applications.</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-year">2022 – 2023</div>
+        <div>
+          <div class="entry-title">Postdoctoral Fellow</div>
+          <div class="entry-org">CONICET &bull; IIIE, Bahía Blanca</div>
+          <div class="entry-desc">Design of high temporal resolution architectures applied to digital modulations on FPGAs.</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-year">2016 – 2022</div>
+        <div>
+          <div class="entry-title">Predoctoral Fellow</div>
+          <div class="entry-org">CONICET &bull; IIIE, Bahía Blanca</div>
+          <div class="entry-desc">Analysis and design of new circuit topologies with low power consumption and high temporal resolution, successfully implemented in ICs using 130 nm CMOS technology node.</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-year">2015 – 2016</div>
+        <div>
+          <div class="entry-title">Research Assistant</div>
+          <div class="entry-org">Tecnópolis del Sur - Arsultra, Bahía Blanca</div>
+          <div class="entry-desc">RTL design and verification, FPGA prototyping, and IC design for industrial applications.</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-year">2014</div>
+        <div>
+          <div class="entry-title">Research Assistant</div>
+          <div class="entry-org">Fundación Tarpuy &amp; UTN-FRC, Córdoba</div>
+          <div class="entry-desc">Training in analog microelectronics design and electromagnetic compatibility (EMC) tests in anechoic chambers.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+      <h2>Selected Journal Articles</h2>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2024</span>Analysis and Electrical Modelling of Dual-Port Antenna for Outphasing Power Combining</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, M. Peruzzi, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">Microwave and Optical Technology Letters (under consideration)</div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2024</span>An RF Modulation Based on k-th Order PWM Harmonic</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 71, no. 6, pp. 2687–2695 &bull; <a href="https://ieeexplore.ieee.org/document/10477945" target="_blank" rel="noopener">DOI: 10.1109/TCSI.2024.3376978</a></div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2022</span>A Distortion-Free All-Digital Transmitter based on Noise-Shaped PWM</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 70, no. 2, pp. 694–704 &bull; <a href="https://ieeexplore.ieee.org/document/9961938" target="_blank" rel="noopener">DOI: 10.1109/TCSI.2022.3222939</a></div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2021</span>Low power 18-bit PWM with 41 ps resolution in 130-nm CMOS</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">IEEE Transactions on Circuits and Systems II: Express Briefs, vol. 69, no. 3, pp. 1597–1601 &bull; <a href="https://ieeexplore.ieee.org/document/9550772" target="_blank" rel="noopener">DOI: 10.1109/TCSII.2021.3115957</a></div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2020</span>A high-resolution all-digital PWM architecture with a tunable delay element in CMOS</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">International Journal of Circuit Theory and Applications, vol. 48, no. 8, pp. 1329–1345 &bull; <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/cta.2803" target="_blank" rel="noopener">DOI: 10.1002/cta.2803</a></div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2020</span>Baseband Model for Uniformly Sampled RF-PWM</div>
+        <div class="pub-authors">F. Chierchie, G. J. González, <strong>J. I. Morales</strong>, E. E. Paolini, J. Cousseau, and P. S. Mandolesi</div>
+        <div class="pub-venue">IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 67, no. 8, pp. 2816–2824 &bull; <a href="https://ieeexplore.ieee.org/document/9034500" target="_blank" rel="noopener">DOI: 10.1109/TCSI.2020.2978402</a></div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2019</span>Table-based PWM for all-digital RF transmitters</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">International Journal of Circuit Theory and Applications, vol. 47, no. 2, pp. 320–332 &bull; <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/cta.2590" target="_blank" rel="noopener">DOI: 10.1002/cta.2590</a></div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2018</span>Samsoft: Acoustical devices automatic measurement system software</div>
+        <div class="pub-authors">S. P. Ferreyra, A. M. Moreno, L. Budde, D. Novillo, G. A. Cravero, H. C. Longoni, J. F. López, <strong>J. I. Morales</strong>, F. C. Tommasini, and O. A. Ramos</div>
+        <div class="pub-venue">Proceedings of Meetings on Acoustics, vol. 28, no. 1, p. 055009 &bull; <a href="https://pubs.aip.org/asa/poma/article/28/1/055009/835712/SAMSoft-Acoustical-devices-automatic-measurement" target="_blank" rel="noopener">DOI: 10.1121/2.0000776</a></div>
+      </div>
+
+      <h2 style="margin-top: 2rem;">Conference Papers</h2>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2025</span>A Design Tool for EMI Reduction based on Spread Spectrum PWM</div>
+        <div class="pub-authors">G. R. Grasso, <strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">2025 Argentine Conference on Electronics (CAE) (under consideration)</div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2024</span>Power consumption reduction in RF transmitter using PWM harmonics</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">2024 Argentine Conference on Electronics (CAE), pp. 36–40</div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2023</span>An FPGA RF PWM Modulator for ISM Bands</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">2023 Argentine Conference on Electronics (CAE), pp. 30–34</div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2019</span>Implementation of a high-resolution symmetric PWM based on custom CMOS delay lines</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">2019 XVIII Workshop on Information Processing and Control (RPIC), pp. 218–222</div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2019</span>Design and evaluation of an all-digital programmable delay line in 130-nm CMOS</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">2019 XVIII Workshop on Information Processing and Control (RPIC), pp. 209–213</div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2019</span>All-digital high-resolution PWM with a wide duty-cycle range</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">2019 Argentine Conference on Electronics (CAE), pp. 15–20</div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2018</span>FPGA implementation and evaluation of a PWM-based RF modulator</div>
+        <div class="pub-authors"><strong>J. I. Morales</strong>, F. Chierchie, P. S. Mandolesi, and E. E. Paolini</div>
+        <div class="pub-venue">2018 Argentine Conference on Automatic Control (AADECA), pp. 1–6</div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><span class="tag">2016–2017</span>Acoustic Metrology &amp; Electroacoustic Transducers (4 Conference Papers)</div>
+        <div class="pub-authors">S. P. Ferreyra, A. M. Moreno, <strong>J. I. Morales</strong>, et al.</div>
+        <div class="pub-venue">XXII &amp; XXIII Congreso sobre Métodos Numéricos y sus Aplicaciones (ENIEF)</div>
+      </div>
+    </section>
+
+    <!-- TEACHING, SUPERVISION & AWARDS -->
+    <section id="teaching">
+      <h2>Teaching, Supervision &amp; Academic Service</h2>
+
+      <div class="entry">
+        <div class="entry-year">2016 – Present</div>
+        <div>
+          <div class="entry-title">University Teaching &amp; Assistant/Associate Appointments</div>
+          <div class="entry-org">Universidad Nacional del Sur (UNS) &amp; UTN-FRC</div>
+          <div class="entry-desc">
+            Courses taught: <em>Propagation and Radiation</em> (2016–Present), <em>Fundamentals of Electrical Circuits</em> (2021, 2023), <em>Digital Design Techniques</em> (Associate Prof., 2022), <em>Electronics and Automation</em> (2015), and <em>Communications Laboratory</em> (2014).
+          </div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-year">2023 – 2024</div>
+        <div>
+          <div class="entry-title">Final Project Co-Supervision (Electronic Engineering)</div>
+          <div class="entry-org">Universidad Nacional del Sur</div>
+          <div class="entry-desc">
+            &bull; <em>Implementation of a Time-to-Digital Converter on FPGA</em> — Eng. Miqueas Filsinger (2024)<br />
+            &bull; <em>Digital modulation techniques for EMI reduction in switched devices</em> — Eng. Gonzalo Rafael Grasso (2024)<br />
+            &bull; <em>Measurement and visualization of communication signals on an SDR platform</em> — Eng. Gastón Arroyo Campo (2023)
+          </div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-year">2022 – Present</div>
+        <div>
+          <div class="entry-title">Departmental Council Member (Elected)</div>
+          <div class="entry-org">Department of Electrical and Computer Engineering, UNS</div>
+          <div class="entry-desc">Elected Full Member (2022–2024) and Substitute Member (2024–Present).</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-year">2013 – 2023</div>
+        <div>
+          <div class="entry-title">Fellowships &amp; Awards</div>
+          <div class="entry-org">CONICET &amp; ANPCyT (Argentina)</div>
+          <div class="entry-desc">CONICET Postdoctoral Fellowship (2022–2023), CONICET Doctoral Fellowship (2016–2021), ANPCyT Young Professionals ICT Scholarship (2013–2014).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOFTWARE & TECHNICAL SKILLS -->
+    <section id="skills">
+      <h2>Technical &amp; Software Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>IC Design &amp; Verification</h3>
+          <p>Cadence Suite, Synopsys, ModelSim, 130-nm CMOS Design</p>
+        </div>
+        <div class="skill-box">
+          <h3>FPGA &amp; Hardware</h3>
+          <p>Vivado Design Suite, Xilinx ISE, VHDL / RTL, Altium Designer</p>
+        </div>
+        <div class="skill-box">
+          <h3>Programming &amp; Simulation</h3>
+          <p>Python, C, Assembler, MATLAB, Simulink</p>
+        </div>
+        <div class="skill-box">
+          <h3>Documentation &amp; Languages</h3>
+          <p>LaTeX, Microsoft Office &bull; Spanish (Native), English (Professional)</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Juan Ignacio Morales &bull; Hosted on GitHub Pages
+    </footer>
+
+  </div>
+</body>
+</html>
