@@ -12,12 +12,10 @@
 ### Research Focus
 * **Neuromorphic Hardware:** Design and validation of neuromorphic systems using ferroelectric devices.
 * **All-Digital RF & High-Resolution PWM:** Modulators, harmonic and noise-shaped PWM techniques, and digital transmitters.
-* **Integrated Circuit & FPGA Design:** Custom CMOS delay lines (130 nm), RTL design in VHDL, and FPGA prototyping.
+* **Integrated Circuit & FPGA Design:** Custom CMOS delay lines (130 nm), RTL design in Verilog, and FPGA prototyping.
 
-### Selected Repositories
-* **`CPE_Q512_RTL`**: Hardware / RTL design in VHDL (public repository).
-* **`CPE_Q256_RTL`**: Hardware / RTL design in VHDL.
-* **`rfpwm-subnyquist-2026`**: Research and documentation on sub-Nyquist RF-PWM.
+### Public Repositories
+* **`CPE_Q512_RTL`**: Hardware / RTL design in Verilog.
 
 ### Positions
 * **Postdoctoral Researcher** (2025 – present), *IMSE-CSIC*, Seville.
