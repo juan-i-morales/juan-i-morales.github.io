@@ -12,7 +12,8 @@
 ### Research Focus
 * **Neuromorphic Hardware:** Design and validation of neuromorphic systems using ferroelectric devices.
 * **All-Digital RF & High-Resolution PWM:** Modulators, harmonic and noise-shaped PWM techniques, and digital transmitters.
-* **Integrated Circuit & FPGA Design:** Custom CMOS delay lines (130 nm), RTL design in Verilog, and FPGA prototyping.
+* **Integrated Circuit Design:** Two chips in 130 nm CMOS, covering custom delay lines and a high-resolution 18-bit pulse-width modulator. Recently completed the design of custom blocks in 28 nm.
+* **Digital & FPGA Design:** RTL design in Verilog and FPGA prototyping.
 
 ### Public Repositories
 * **`CPE_Q512_RTL`**: Hardware / RTL design in Verilog.
