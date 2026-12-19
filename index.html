@@ -5,7 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juan Ignacio Morales, PhD — Microelectronics Researcher</title>
 <meta name="description" content="Microelectronics researcher at IMSE-CSIC, Seville: neuromorphic systems, ferroelectric devices, all-digital RF transmitters and IC design.">
+<link rel="canonical" href="https://juan-i-morales.github.io/">
+<!-- Google Search Console: pegá acá la metaetiqueta de verificación, por ejemplo:
+<meta name="google-site-verification" content="XXXXXXXX"> -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Juan Ignacio Morales, PhD — Microelectronics Researcher">
+<meta property="og:description" content="Microelectronics researcher at IMSE-CSIC, Seville: neuromorphic systems, ferroelectric devices, all-digital RF transmitters and IC design.">
+<meta property="og:url" content="https://juan-i-morales.github.io/">
+<meta property="og:image" content="https://juan-i-morales.github.io/img/juan-morales.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="img/juan-morales.jpg" type="image/jpeg">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Juan Ignacio Morales",
+  "jobTitle": "Postdoctoral Researcher in Microelectronics",
+  "url": "https://juan-i-morales.github.io/",
+  "image": "https://juan-i-morales.github.io/img/juan-morales.jpg",
+  "affiliation": { "@type": "Organization", "name": "IMSE-CSIC", "address": { "@type": "PostalAddress", "addressLocality": "Seville", "addressCountry": "ES" } },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Universidad Nacional del Sur" },
+    { "@type": "CollegeOrUniversity", "name": "Universidad Tecnológica Nacional, Córdoba" }
+  ],
+  "knowsAbout": ["Neuromorphic hardware", "Ferroelectric devices", "All-digital RF transmitters", "Pulse-width modulation", "Integrated circuit design"],
+  "sameAs": ["https://orcid.org/0000-0002-0642-4053", "https://github.com/juan-i-morales"]
+}
+</script>
 <style>
 :root{--bg:#f6f8fc;--ink:#0c1442;--soft:#4a5278;--line:#d5daea;--sig:#2b47e0;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0b1030;--ink:#eef0ff;--soft:#adb4da;--line:#29305c;--sig:#8fa2ff}}
@@ -16,7 +43,9 @@ main,header,footer{max-width:60rem;margin:auto;padding:0 1.5rem}
 a{color:var(--sig);text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
 header{padding-top:4.5rem}
-h1{font-size:clamp(2.6rem,9vw,5.5rem);line-height:1;letter-spacing:-.035em}
+.hero{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-items:center}
+.photo{width:15rem;height:15rem;border-radius:50%;object-fit:cover;border:1px solid var(--line);display:block}
+h1{font-size:clamp(2.6rem,8vw,4.8rem);line-height:1;letter-spacing:-.035em}
 .role{font-size:1.35rem;margin-top:1.2rem;max-width:36rem;line-height:1.4}
 .links{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin-top:1.8rem}
 .cv{background:var(--sig);color:var(--bg);padding:.65rem 1.2rem;border-radius:4px;text-decoration:none;font-weight:500}
@@ -30,11 +59,14 @@ p{color:var(--soft);max-width:38rem}
 .row{display:grid;grid-template-columns:8rem 1fr;gap:1rem;margin-bottom:.8rem}
 .row span{color:var(--soft);font-variant-numeric:tabular-nums}
 footer{padding-block:2rem;color:var(--soft);font-size:.9rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.photo{order:-1;width:10rem;height:10rem}}
 @media(max-width:640px){section{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:0}header{padding-top:2.5rem}}
 </style>
 </head>
 <body>
 <header>
+<div class="hero">
+<div>
 <h1>Juan Ignacio Morales</h1>
 <p class="role">Microelectronics researcher at IMSE-CSIC, Seville, working on neuromorphic systems based on ferroelectric devices.</p>
 <nav class="links">
@@ -43,6 +75,9 @@ footer{padding-block:2rem;color:var(--soft);font-size:.9rem}
 <a href="https://orcid.org/0000-0002-0642-4053">ORCID</a>
 <a href="https://github.com/juan-i-morales">GitHub</a>
 </nav>
+</div>
+<img class="photo" src="img/juan-morales.jpg" alt="Portrait of Juan Ignacio Morales" width="600" height="600" fetchpriority="high">
+</div>
 <svg viewBox="0 0 960 56" preserveAspectRatio="none" aria-hidden="true"><path id="pwm" vector-effect="non-scaling-stroke"/></svg>
 </header>
 <main>
